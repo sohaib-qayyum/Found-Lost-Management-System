@@ -105,15 +105,6 @@ More files (item structure, file handling, forms) will be added as the project g
 
 ---
 
-## Team
-
-| Member | Role |
-|---|---|
-| Sohaib Qayyum | Group Leader. Main application, navigation, integration and final testing |
-| Muhammad Haris | Lost and found reporting forms and input validation |
-| Maaz Khan | Item structure, file handling, viewing, search and update |
-
----
 
 ## Git Workflow
 
