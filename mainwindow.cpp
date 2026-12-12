@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "itemform.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -8,6 +9,15 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
 
     applyStyles();
+
+    // Replace the two placeholder pages with the real forms.
+    // After this, the page numbers are still: 0 Dashboard, 1 Lost, 2 Found, 3 Browse
+    ui->stackedWidget->removeWidget(ui->reportLostPage);
+    ui->stackedWidget->removeWidget(ui->reportFoundPage);
+    delete ui->reportLostPage;
+    delete ui->reportFoundPage;
+    ui->stackedWidget->insertWidget(1, new ItemForm(ItemForm::LostForm));
+    ui->stackedWidget->insertWidget(2, new ItemForm(ItemForm::FoundForm));
 
     // Connect each sidebar button to the page it should open
     connect(ui->dashboardButton,   &QPushButton::clicked, this, &MainWindow::showDashboardPage);
@@ -24,7 +34,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-      delete ui;
+    delete ui;
 }
 
 // Page numbers inside the stacked widget:

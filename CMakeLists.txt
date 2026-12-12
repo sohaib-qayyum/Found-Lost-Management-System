@@ -11,6 +11,11 @@ qt_add_executable(FoundAndLost
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    item.h
+    validation.h
+    validation.cpp
+    itemform.h
+    itemform.cpp
 )
 
 qt_add_translations(
