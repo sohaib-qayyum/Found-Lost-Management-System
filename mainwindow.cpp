@@ -1,0 +1,97 @@
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+
+    applyStyles();
+
+    // Connect each sidebar button to the page it should open
+    connect(ui->dashboardButton,   &QPushButton::clicked, this, &MainWindow::showDashboardPage);
+    connect(ui->reportLostButton,  &QPushButton::clicked, this, &MainWindow::showReportLostPage);
+    connect(ui->reportFoundButton, &QPushButton::clicked, this, &MainWindow::showReportFoundPage);
+    connect(ui->browseButton,      &QPushButton::clicked, this, &MainWindow::showBrowsePage);
+
+    // Exit button closes the window, which ends the program
+    connect(ui->exitButton, &QPushButton::clicked, this, &QWidget::close);
+
+    // Start on the Dashboard page
+    ui->stackedWidget->setCurrentIndex(0);
+}
+
+MainWindow::~MainWindow()
+{
+      delete ui;
+}
+
+// Page numbers inside the stacked widget:
+// 0 = Dashboard, 1 = Report Lost, 2 = Report Found, 3 = Browse
+void MainWindow::showDashboardPage()   { ui->stackedWidget->setCurrentIndex(0); }
+void MainWindow::showReportLostPage()  { ui->stackedWidget->setCurrentIndex(1); }
+void MainWindow::showReportFoundPage() { ui->stackedWidget->setCurrentIndex(2); }
+void MainWindow::showBrowsePage()      { ui->stackedWidget->setCurrentIndex(3); }
+
+void MainWindow::applyStyles()
+{
+    setStyleSheet(R"(
+        QMainWindow, QStackedWidget, QStackedWidget > QWidget {
+            background-color: #EEF4FB;
+        }
+
+        /* Left sidebar */
+        QFrame#sidebarFrame {
+            background-color: #0B1F4B;
+        }
+        QLabel#brandLabel {
+            color: white;
+            font-size: 34px;
+            font-weight: bold;
+        }
+        QLabel#brandSubLabel {
+            color: #9DB7E8;
+            font-size: 14px;
+        }
+
+        /* Sidebar buttons */
+        QFrame#sidebarFrame QPushButton {
+            color: white;
+            background-color: transparent;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            padding-left: 16px;
+            font-size: 14px;
+        }
+        QFrame#sidebarFrame QPushButton:hover {
+            background-color: #1B3A7A;
+        }
+        QFrame#sidebarFrame QPushButton:checked {
+            background-color: #2F6FED;
+            font-weight: bold;
+        }
+        QFrame#sidebarFrame QPushButton#exitButton {
+            background-color: #B3261E;
+            text-align: center;
+            padding-left: 0px;
+        }
+        QFrame#sidebarFrame QPushButton#exitButton:hover {
+            background-color: #D8362D;
+        }
+
+        /* Page headings and text */
+        QLabel#dashboardTitle, QLabel#reportLostTitle,
+        QLabel#reportFoundTitle, QLabel#browseTitle {
+            color: #0B1F4B;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        QLabel#dashboardInfo, QLabel#reportLostInfo,
+        QLabel#reportFoundInfo, QLabel#browseInfo {
+            color: #44546F;
+            font-size: 15px;
+        }
+    )");
+}
