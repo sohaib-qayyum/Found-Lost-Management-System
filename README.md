@@ -94,10 +94,10 @@ More files (item structure, file handling, forms) will be added as the project g
 
 - [x] Environment setup (Qt Creator, CMake project)
 - [x] **Milestone 1:** Main window with sidebar and four pages (Dashboard, Report Lost Item, Report Found Item, Browse Items)
-- [ ] **Milestone 2:** Report Lost and Report Found forms with input validation
-- [ ] **Milestone 3:** `Item` structure and file handling (save and load records)
-- [ ] **Milestone 4:** Browse and search records in tables
-- [ ] **Milestone 5:** View item details and update records
+- [x] **Milestone 2:** Report Lost and Report Found forms with input validation
+- [x] **Milestone 3:** `Item` structure and file handling (save and load records)
+- [x] **Milestone 4:** Browse and search records in tables
+- [x] **Milestone 5:** View item details and update records
 - [ ] **Milestone 6:** Full testing and bug fixing
 - [ ] **Milestone 7:** Final polish, report and submission
 
