@@ -2,6 +2,7 @@
 #define VALIDATION_H
 
 #include <string>
+#include <vector>
 
 // Plain C++ helper functions used to check what the user typed.
 // They do not use Qt, so they are easy to read and test.
@@ -18,5 +19,17 @@ bool isValidEmail(const std::string &text);
 
 // True if the text is a valid phone number OR a valid email.
 bool isValidContact(const std::string &text);
+
+// The list of categories shown in the drop-down boxes.
+std::vector<std::string> getCategories();
+
+// Checks the fields of a record and returns a list of problems (empty list = all good).
+// Used by BOTH the report forms and the edit window, so the rules are always the same.
+// Pass the texts already cleaned with cleanText().
+std::vector<std::string> findItemProblems(const std::string &name,
+                                          bool categoryChosen,
+                                          const std::string &description,
+                                          const std::string &location,
+                                          const std::string &contact);
 
 #endif // VALIDATION_H

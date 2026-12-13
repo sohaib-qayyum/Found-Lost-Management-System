@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "itemform.h"
+#include "browsepage.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -18,6 +19,12 @@ MainWindow::MainWindow(QWidget *parent)
     delete ui->reportFoundPage;
     ui->stackedWidget->insertWidget(1, new ItemForm(ItemForm::LostForm));
     ui->stackedWidget->insertWidget(2, new ItemForm(ItemForm::FoundForm));
+
+    // Replace the Browse placeholder with the real Browse page (page number 3)
+    ui->stackedWidget->removeWidget(ui->browsePage);
+    delete ui->browsePage;
+    browseWidget = new BrowsePage;
+    ui->stackedWidget->insertWidget(3, browseWidget);
 
     // Connect each sidebar button to the page it should open
     connect(ui->dashboardButton,   &QPushButton::clicked, this, &MainWindow::showDashboardPage);
@@ -42,7 +49,11 @@ MainWindow::~MainWindow()
 void MainWindow::showDashboardPage()   { ui->stackedWidget->setCurrentIndex(0); }
 void MainWindow::showReportLostPage()  { ui->stackedWidget->setCurrentIndex(1); }
 void MainWindow::showReportFoundPage() { ui->stackedWidget->setCurrentIndex(2); }
-void MainWindow::showBrowsePage()      { ui->stackedWidget->setCurrentIndex(3); }
+void MainWindow::showBrowsePage()
+{
+    browseWidget->refresh();                 // load the newest records from the files
+    ui->stackedWidget->setCurrentIndex(3);
+}
 
 void MainWindow::applyStyles()
 {

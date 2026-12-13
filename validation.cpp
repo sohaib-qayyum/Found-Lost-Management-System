@@ -78,3 +78,54 @@ bool isValidContact(const std::string &text)
 {
     return isValidPhone(text) || isValidEmail(text);
 }
+
+std::vector<std::string> getCategories()
+{
+    std::vector<std::string> categories;
+    categories.push_back("Wallet");
+    categories.push_back("Phone");
+    categories.push_back("ID Card");
+    categories.push_back("Keys");
+    categories.push_back("Books / Notes");
+    categories.push_back("Bag");
+    categories.push_back("Electronics");
+    categories.push_back("Clothing");
+    categories.push_back("Other");
+    return categories;
+}
+
+std::vector<std::string> findItemProblems(const std::string &name,
+                                          bool categoryChosen,
+                                          const std::string &description,
+                                          const std::string &location,
+                                          const std::string &contact)
+{
+    std::vector<std::string> problems;
+
+    if (name.empty())
+        problems.push_back("Item name is required.");
+    else if (name.size() < 2)
+        problems.push_back("Item name must be at least 2 characters.");
+
+    if (!categoryChosen)
+        problems.push_back("Please select a category.");
+
+    if (description.empty())
+        problems.push_back("Description is required.");
+    else if (description.size() < 10)
+        problems.push_back("Description must be at least 10 characters.");
+    else if (description.size() > 300)
+        problems.push_back("Description must be 300 characters or fewer.");
+
+    if (location.empty())
+        problems.push_back("Location is required.");
+    else if (location.size() < 3)
+        problems.push_back("Location must be at least 3 characters.");
+
+    if (contact.empty())
+        problems.push_back("Contact is required.");
+    else if (!isValidContact(contact))
+        problems.push_back("Contact must be a valid phone number (e.g. 0300-1234567) or email address.");
+
+    return problems;
+}

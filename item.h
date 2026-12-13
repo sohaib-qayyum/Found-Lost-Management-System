@@ -14,6 +14,7 @@ struct Item
     std::string location;     // where it was lost / found
     std::string date;         // dd/MM/yyyy
     std::string contact;      // phone number or email of the person
+    std::string photoPath;    // path of a photo (empty for now - reserved for later)
 };
 
 #endif // ITEM_H

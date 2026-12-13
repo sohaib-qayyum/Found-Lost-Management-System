@@ -3,10 +3,17 @@
 #include <QApplication>
 #include <QLocale>
 #include <QTranslator>
+#include <QDir>
+#include <QCoreApplication>
+#include "storage.h"
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+
+    // Keep the data files next to the program, whatever folder it was started from
+    QDir::setCurrent(QCoreApplication::applicationDirPath());
+    createDataFilesIfMissing();
 
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();

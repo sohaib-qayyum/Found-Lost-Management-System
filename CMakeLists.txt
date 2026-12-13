@@ -16,6 +16,14 @@ qt_add_executable(FoundAndLost
     validation.cpp
     itemform.h
     itemform.cpp
+    storage.h
+    storage.cpp
+    search.h
+    search.cpp
+    browsepage.h
+    browsepage.cpp
+    editdialog.h
+    editdialog.cpp
 )
 
 qt_add_translations(

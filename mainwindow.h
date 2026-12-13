@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 
+class BrowsePage;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -28,6 +30,7 @@ private:
     void applyStyles();   // colours and fonts of the window
 
     Ui::MainWindow *ui;
+    BrowsePage *browseWidget;   // the real Browse Items page
 };
 
 #endif // MAINWINDOW_H

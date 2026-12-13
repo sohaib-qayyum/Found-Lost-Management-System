@@ -1,5 +1,6 @@
 #include "itemform.h"
 #include "validation.h"
+#include "storage.h"
 
 #include <QLineEdit>
 #include <QComboBox>
@@ -13,6 +14,7 @@
 #include <QHBoxLayout>
 #include <QMessageBox>
 #include <QDate>
+#include <QDir>
 
 ItemForm::ItemForm(FormType type, QWidget *parent)
     : QWidget(parent)
@@ -36,12 +38,12 @@ ItemForm::ItemForm(FormType type, QWidget *parent)
 
     categoryBox = new QComboBox;
     categoryBox->addItem("Select category...");          // index 0 = nothing chosen
-    QStringList categories = { "Wallet", "Phone", "ID Card", "Keys", "Books / Notes",
-                               "Bag", "Electronics", "Clothing", "Other" };
-    categoryBox->addItems(categories);
+    std::vector<std::string> categories = getCategories();
+    for (size_t i = 0; i < categories.size(); i++)
+        categoryBox->addItem(QString::fromStdString(categories[i]));
 
     descriptionEdit = new QTextEdit;
-    descriptionEdit->setPlaceholderText("Colour, brand, marks or anything that helps identify the item");
+    descriptionEdit->setPlaceholderText("Colour, brand, special marks...");
     descriptionEdit->setMinimumHeight(90);
     descriptionEdit->setMaximumHeight(120);
 
@@ -164,42 +166,17 @@ ItemForm::ItemForm(FormType type, QWidget *parent)
 // Checks every field. Returns an empty list if everything is fine.
 QStringList ItemForm::findProblems() const
 {
+    // The rules are in validation.cpp (shared with the Edit window)
+    std::vector<std::string> list = findItemProblems(
+        cleanText(nameEdit->text().toStdString()),
+        categoryBox->currentIndex() != 0,       // index 0 is "Select category..."
+        cleanText(descriptionEdit->toPlainText().toStdString()),
+        cleanText(locationEdit->text().toStdString()),
+        cleanText(contactEdit->text().toStdString()));
+
     QStringList problems;
-
-    // Item name
-    std::string name = cleanText(nameEdit->text().toStdString());
-    if (name.empty())
-        problems << "Item name is required.";
-    else if (name.size() < 2)
-        problems << "Item name must be at least 2 characters.";
-
-    // Category (index 0 is the "Select category..." placeholder)
-    if (categoryBox->currentIndex() == 0)
-        problems << "Please select a category.";
-
-    // Description
-    std::string description = cleanText(descriptionEdit->toPlainText().toStdString());
-    if (description.empty())
-        problems << "Description is required.";
-    else if (description.size() < 10)
-        problems << "Description must be at least 10 characters.";
-    else if (description.size() > 300)
-        problems << "Description must be 300 characters or fewer.";
-
-    // Location
-    std::string location = cleanText(locationEdit->text().toStdString());
-    if (location.empty())
-        problems << "Location is required.";
-    else if (location.size() < 3)
-        problems << "Location must be at least 3 characters.";
-
-    // Contact
-    std::string contact = cleanText(contactEdit->text().toStdString());
-    if (contact.empty())
-        problems << "Contact is required.";
-    else if (!isValidContact(contact))
-        problems << "Contact must be a valid phone number (e.g. 0300-1234567) or email address.";
-
+    for (size_t i = 0; i < list.size(); i++)
+        problems << QString::fromStdString(list[i]);
     return problems;
 }
 
@@ -214,6 +191,7 @@ Item ItemForm::buildItem() const
     item.location    = cleanText(locationEdit->text().toStdString());
     item.date        = dateEdit->date().toString("dd/MM/yyyy").toStdString();
     item.contact     = cleanText(contactEdit->text().toStdString());
+    item.photoPath   = "";   // no photo yet
     return item;
 }
 
@@ -231,19 +209,28 @@ void ItemForm::submitForm()
     errorLabel->hide();
     Item item = buildItem();
 
-    // Milestone 3 will save 'item' to a file here.
-    // For now we just show it, to prove the form collected the data correctly.
+    // Save the record to lost_items.txt or found_items.txt
+    ItemType type = (formType == LostForm) ? LostItems : FoundItems;
+    if (!addItem(type, item))
+    {
+        QMessageBox::critical(this, "Could not save",
+            "The report could not be saved to the file.\n"
+            "Please check that the folder is not read-only and try again.");
+        return;                         // keep the form filled so nothing is lost
+    }
+
     QString kind = (formType == LostForm) ? "Lost" : "Found";
+    QString fileName = (formType == LostForm) ? "lost_items.txt" : "found_items.txt";
     QString summary =
+        "Your " + kind.toLower() + " item report was saved.\n\n"
+        "Reference ID: " + QString::number(item.id) + "\n"
         "Name: "        + QString::fromStdString(item.name)        + "\n"
         "Category: "    + QString::fromStdString(item.category)    + "\n"
-        "Description: " + QString::fromStdString(item.description) + "\n"
         "Location: "    + QString::fromStdString(item.location)    + "\n"
-        "Date: "        + QString::fromStdString(item.date)        + "\n"
-        "Contact: "     + QString::fromStdString(item.contact)     + "\n\n"
-        "(Saving to a file will be added in Milestone 3.)";
+        "Date: "        + QString::fromStdString(item.date)        + "\n\n"
+        "Saved in: " + QDir::current().absoluteFilePath(fileName);
 
-    QMessageBox::information(this, kind + " report is valid", summary);
+    QMessageBox::information(this, kind + " report saved", summary);
     clearForm();
 }
 
