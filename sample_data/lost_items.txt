@@ -1,0 +1,8 @@
+1|Black Leather Wallet|Wallet|Black wallet with student ID, two bank cards and some cash|Main Library, second floor|02/12/2026|0300-1234567|
+2|iPhone 13|Phone|Blue silicone case, small crack on the top left corner|Cafeteria|03/12/2026|ali.raza@ist.edu.pk|
+3|Student ID Card|ID Card|IST student card in the name of Hassan Ahmed, BS Computer Science|Block B corridor|04/12/2026|03211234567|
+4|Car Keys|Keys|Toyota key with a red tag and a small metal keychain|Parking area|05/12/2026|0333-7654321|
+5|Casio FX-991 Calculator|Electronics|Grey scientific calculator with name sticker on the back|Exam hall 3|07/12/2026|sara.khan@ist.edu.pk|
+6|Blue Jansport Backpack|Bag|Blue backpack with laptop sleeve and a green water bottle|Bus stop near main gate|08/12/2026|+923451234567|
+7|Chemistry Notebook|Books / Notes|Red spiral notebook with handwritten notes for Chemistry|Lab 2|10/12/2026|bilal.ahmed@ist.edu.pk|
+8|Grey Hoodie|Clothing|Grey hoodie with white strings, size medium|Sports ground|11/12/2026|0312-9876543|

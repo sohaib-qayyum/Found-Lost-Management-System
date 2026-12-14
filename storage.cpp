@@ -1,6 +1,7 @@
 #include "storage.h"
 
 #include <fstream>
+#include <cstdio>
 
 // Each record is ONE line in the file, with 8 fields separated by '|' :
 // id|name|category|description|location|date|contact|photoPath
@@ -172,7 +173,12 @@ bool addItem(ItemType type, Item &item)
 
 bool saveItems(ItemType type, const std::vector<Item> &items)
 {
-    std::ofstream file(getFileName(type));                   // replaces the old content
+    std::string fileName = getFileName(type);
+    std::string tempName = fileName + ".tmp";
+
+    // Step 1: write everything to a temporary file first.
+    // If something goes wrong here, the real file is still untouched.
+    std::ofstream file(tempName);
     if (!file.is_open())
         return false;
 
@@ -180,7 +186,18 @@ bool saveItems(ItemType type, const std::vector<Item> &items)
         file << itemToLine(items[i]) << "\n";
 
     file.close();
-    return !file.fail();
+    if (file.fail())
+    {
+        std::remove(tempName.c_str());
+        return false;
+    }
+
+    // Step 2: replace the real file with the finished temporary file
+    std::remove(fileName.c_str());              // (does nothing harmful if it does not exist)
+    if (std::rename(tempName.c_str(), fileName.c_str()) != 0)
+        return false;
+
+    return true;
 }
 
 bool updateItem(ItemType type, const Item &updated)

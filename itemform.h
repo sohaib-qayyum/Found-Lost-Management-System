@@ -24,6 +24,9 @@ public:
 
     explicit ItemForm(FormType type, QWidget *parent = nullptr);
 
+    // True if the user has typed or chosen something that was not submitted yet
+    bool hasUnsavedData() const;
+
 private slots:
     void submitForm();   // runs when "Submit" is clicked
     void clearForm();    // runs when "Clear" is clicked

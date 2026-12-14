@@ -3,6 +3,9 @@
 #include "itemform.h"
 #include "browsepage.h"
 
+#include <QCloseEvent>
+#include <QMessageBox>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -17,8 +20,10 @@ MainWindow::MainWindow(QWidget *parent)
     ui->stackedWidget->removeWidget(ui->reportFoundPage);
     delete ui->reportLostPage;
     delete ui->reportFoundPage;
-    ui->stackedWidget->insertWidget(1, new ItemForm(ItemForm::LostForm));
-    ui->stackedWidget->insertWidget(2, new ItemForm(ItemForm::FoundForm));
+    lostForm  = new ItemForm(ItemForm::LostForm);
+    foundForm = new ItemForm(ItemForm::FoundForm);
+    ui->stackedWidget->insertWidget(1, lostForm);
+    ui->stackedWidget->insertWidget(2, foundForm);
 
     // Replace the Browse placeholder with the real Browse page (page number 3)
     ui->stackedWidget->removeWidget(ui->browsePage);
@@ -115,4 +120,23 @@ void MainWindow::applyStyles()
             font-size: 15px;
         }
     )");
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    // If a report form has text that was never submitted, ask before closing
+    if (lostForm->hasUnsavedData() || foundForm->hasUnsavedData())
+    {
+        QMessageBox::StandardButton answer = QMessageBox::question(this, "Exit",
+            "A report form contains information that has not been submitted.\n\n"
+            "Exit anyway and lose it?",
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+
+        if (answer != QMessageBox::Yes)
+        {
+            event->ignore();            // cancel the closing
+            return;
+        }
+    }
+    event->accept();                    // close the window
 }

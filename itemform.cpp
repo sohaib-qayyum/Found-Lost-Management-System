@@ -15,6 +15,7 @@
 #include <QMessageBox>
 #include <QDate>
 #include <QDir>
+#include <QScrollArea>
 
 ItemForm::ItemForm(FormType type, QWidget *parent)
     : QWidget(parent)
@@ -102,8 +103,11 @@ ItemForm::ItemForm(FormType type, QWidget *parent)
     cardLayout->addWidget(errorLabel);
     cardLayout->addLayout(buttonLayout);
 
-    // Whole page
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
+    // Whole page. Everything sits inside a scroll area, so on a small screen
+    // the user can scroll down to the buttons instead of them being cut off.
+    QWidget *content = new QWidget;
+    content->setObjectName("formContent");
+    QVBoxLayout *mainLayout = new QVBoxLayout(content);
     mainLayout->setContentsMargins(30, 30, 30, 30);
     mainLayout->setSpacing(10);
     mainLayout->addWidget(titleLabel);
@@ -112,8 +116,22 @@ ItemForm::ItemForm(FormType type, QWidget *parent)
     mainLayout->addWidget(card, 0, Qt::AlignLeft);
     mainLayout->addStretch();
 
+    QScrollArea *scroll = new QScrollArea;
+    scroll->setObjectName("formScroll");
+    scroll->viewport()->setObjectName("formViewport");
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setWidget(content);
+
+    QVBoxLayout *outerLayout = new QVBoxLayout(this);
+    outerLayout->setContentsMargins(0, 0, 0, 0);
+    outerLayout->addWidget(scroll);
+
     // ---------- Colours (kept here so this file is self-contained) ----------
     setStyleSheet(R"(
+        QScrollArea#formScroll { background-color: #EEF4FB; border: none; }
+        QWidget#formViewport, QWidget#formContent { background-color: #EEF4FB; }
+
         QLabel#formTitle    { color: #0B1F4B; font-size: 26px; font-weight: bold; }
         QLabel#formSubtitle { color: #44546F; font-size: 15px; }
 
@@ -244,4 +262,13 @@ void ItemForm::clearForm()
     contactEdit->clear();
     errorLabel->hide();
     nameEdit->setFocus();
+}
+
+bool ItemForm::hasUnsavedData() const
+{
+    return !nameEdit->text().trimmed().isEmpty()
+        || categoryBox->currentIndex() != 0
+        || !descriptionEdit->toPlainText().trimmed().isEmpty()
+        || !locationEdit->text().trimmed().isEmpty()
+        || !contactEdit->text().trimmed().isEmpty();
 }

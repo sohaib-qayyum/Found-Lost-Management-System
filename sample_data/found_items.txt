@@ -1,0 +1,6 @@
+1|Silver Water Bottle|Other|Silver steel bottle with a dent near the bottom|Cafeteria|03/12/2026|admin.office@ist.edu.pk|
+2|Black Umbrella|Other|Large black umbrella with a wooden handle|Block A entrance|04/12/2026|0300-5550101|
+3|Wireless Earbuds|Electronics|White earbuds in a charging case with a small scratch|Library reading hall|06/12/2026|03005550102|
+4|Brown Wallet|Wallet|Brown leather wallet with a metro card and a photo inside|Main gate security cabin|08/12/2026|security@ist.edu.pk|
+5|House Keys|Keys|Three keys on a ring with a blue football keychain|Sports ground|09/12/2026|0311-2223334|
+6|Maths Textbook|Books / Notes|Calculus textbook with the name Zain written inside the cover|Block C classroom 12|12/12/2026|zain.office@ist.edu.pk|

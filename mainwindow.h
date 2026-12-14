@@ -4,6 +4,8 @@
 #include <QMainWindow>
 
 class BrowsePage;
+class ItemForm;
+class QCloseEvent;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,6 +21,10 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+protected:
+    // Runs whenever the window is about to close (Exit button or the X button)
+    void closeEvent(QCloseEvent *event) override;
+
 private slots:
     // One function for each sidebar button (except Exit)
     void showDashboardPage();
@@ -31,6 +37,8 @@ private:
 
     Ui::MainWindow *ui;
     BrowsePage *browseWidget;   // the real Browse Items page
+    ItemForm *lostForm;         // the Report Lost Item page
+    ItemForm *foundForm;        // the Report Found Item page
 };
 
 #endif // MAINWINDOW_H
